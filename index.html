@@ -1,63 +1,454 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dummy Page Title</title>
-    
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-        }
-        header {
-            background: #333;
-            color: #fff;
-            padding: 1rem 0;
-            text-align: center;
-        }
-        main {
-            padding: 20px;
-            max-width: 800px;
-            margin: auto;
-            background: #fff;
-        }
-        footer {
-            text-align: center;
-            padding: 1rem;
-            background: #333;
-            color: #fff;
-            margin-top: 20px;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>For My Fav Yapper 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(130deg, #ffb6c9, #ff8fab, #ffc2d1, #ff5d8f);
+  background-size: 350% 350%;
+  animation: romanticBg 14s ease infinite;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* floating hearts */
+body::before {
+  content: "💖 💕 💗 💞 💓 💘 💝";
+  position: absolute;
+  width: 100%;
+  top: 10%;
+  font-size: 28px;
+  opacity: 0.35;
+  animation: float 9s linear infinite;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.18), transparent 42%),
+              radial-gradient(circle at 80% 70%, rgba(255,255,255,0.15), transparent 38%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes romanticBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-100vh);}
+}
+
+.screen {
+  display: none;
+  height: 100vh;
+  min-height: 100dvh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 24px 18px;
+  position: relative;
+  z-index: 5;
+  box-sizing: border-box;
+}
+
+.active {
+  display: flex;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  margin: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.yes {
+  background: #fff;
+  color: #ff4d6d;
+}
+
+.actions {
+  position: relative;
+  min-height: 76px;
+  width: min(420px, 92vw);
+  margin-top: 12px;
+}
+
+.no {
+  background: #ff4d6d;
+  color: white;
+  position: fixed;
+  z-index: 30;
+}
+
+.fade {
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* confetti */
+.confetti {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  top: -10px;
+  opacity: 0.88;
+  animation: fall linear forwards;
+  z-index: 99;
+  pointer-events: none;
+  border-radius: 3px;
+}
+
+.confetti.big {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+.emoji-confetti {
+  position: fixed;
+  top: -12vh;
+  pointer-events: none;
+  z-index: 110;
+  animation: fall linear forwards;
+  opacity: 0.95;
+  font-size: 28px;
+}
+
+.emoji-confetti.big {
+  font-size: 46px;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+.heart-rain {
+  position: fixed;
+  top: -10vh;
+  font-size: 32px;
+  opacity: 0.82;
+  animation: heartFall linear forwards;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.heart-rain.big {
+  font-size: 64px;
+  opacity: 0.98;
+  z-index: 120;
+}
+
+@keyframes heartFall {
+  0% {
+    transform: translateY(-12vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(112vh) rotate(540deg);
+  }
+}
+
+h1, h2 {
+  margin: 10px 0;
+  line-height: 1.2;
+}
+
+p {
+  margin: 7px 0;
+  max-width: 700px;
+}
+
+@media (max-width: 768px) {
+  body::before {
+    font-size: 22px;
+  }
+
+  .screen {
+    padding: 20px 14px;
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 6vw, 2.1rem);
+  }
+
+  h2 {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+  }
+
+  p {
+    font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+    max-width: 95vw;
+  }
+
+  button {
+    font-size: 16px;
+    padding: 11px 20px;
+    margin: 8px;
+    max-width: 90vw;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .actions {
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .heart-rain {
+    font-size: 24px;
+  }
+
+  .heart-rain.big {
+    font-size: 48px;
+  }
+
+  .emoji-confetti {
+    font-size: 22px;
+  }
+
+  .emoji-confetti.big {
+    font-size: 34px;
+  }
+
+}
+</style>
+
 </head>
+
 <body>
 
-    <header>
-        <h1>Welcome to My Website</h1>
-    </header>
+<audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
 
-    <main>
-        <h2>About This Page</h2>
-        <p>This is a dummy HTML file generated for testing purposes. You can add your content here.</p>
-        
-        <h3>Key Features:</h3>
-        <ul>
-            <li>Responsive viewport meta tag</li>
-            <li>Embedded CSS for basic styling</li>
-            <li>Semantic HTML5 structure</li>
-        </ul>
-    </main>
+<!-- Screen 1 -->
 
-    <footer>
-        <p>&copy; 2026 Dummy Company</p>
-    </footer>
+<div id="screen1" class="screen active fade">
+  <h1>hey my fav yapper 💖</h1>
+  <p>i made something for you… not casually, but with full heart 🥹</p>
+  <p>so don’t overthink it… just do what you did that day</p>
+  <button onclick="next(2)">“you okay buddy?”</button>
+</div>
 
-    <script>
-        console.log("Page loaded successfully.");
-    </script>
+<!-- Screen 2 -->
+
+<div id="screen2" class="screen fade">
+  <h2>so tell me… was this random?</h2>
+  <p>or was it all part of god’s plan like you say 😌</p>
+  <p>maybe… just maybe… this is how destiny starts</p>
+  <button onclick="next(3)">see god’s plan 👀</button>
+</div>
+
+<!-- Screen 3 -->
+
+<div id="screen3" class="screen fade">
+  <h2>what if i told you something?</h2>
+  <p>i’ve never done something like this before… ever</p>
+  <p>and somehow… it felt right doing it for you</p>
+  <button onclick="next(4)">okay now i’m curious 😭</button>
+</div>
+
+<!-- Screen 4 -->
+
+<div id="screen4" class="screen fade">
+  <h2>are you ready for what’s coming next…?</h2>
+  <p>no backing out now 😌</p>
+  <button onclick="next(5)">i’m ready</button>
+</div>
+
+<!-- Final Question -->
+
+<div id="screen5" class="screen fade">
+  <h1>soooo… according to destiny 👀</h1>
+  <h2>is this where we go on our first date?</h2>
+
+<div class="actions">
+  <button class="yes" onclick="yesClick()">yes… obviously 💖</button>
+  <button class="no" id="noBtn">no 🙈</button>
+</div>
+
+</div>
+
+<!-- YES SCREEN -->
+
+<div id="screen6" class="screen fade">
+  <h1>i knew it 😌💖</h1>
+  <p>god’s plan stays undefeated</p>
+  <p>now i just have to make this date worth it… no pressure on me 😭</p>
+</div>
+
+<script>
+function next(num) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen' + num).classList.add('active');
+  if (num === 5) moveNoButton();
+}
+
+function isMobile() {
+  return /Android|iPhone|iPad/i.test(navigator.userAgent);
+}
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.querySelector("#screen5 .yes");
+const screen5 = document.getElementById("screen5");
+
+function moveNoButton() {
+  const margin = 10;
+  const safeGap = 14;
+  const btnW = noBtn.offsetWidth || 120;
+  const btnH = noBtn.offsetHeight || 46;
+
+  const screenRect = screen5.getBoundingClientRect();
+  const minX = Math.max(margin, screenRect.left + margin);
+  const maxX = Math.max(minX, Math.min(window.innerWidth, screenRect.right) - btnW - margin);
+  const minY = Math.max(margin, screenRect.top + margin);
+  const maxY = Math.max(minY, Math.min(window.innerHeight, screenRect.bottom) - btnH - margin);
+
+  const yesRect = yesBtn.getBoundingClientRect();
+  let x = minX;
+  let y = minY;
+  let placed = false;
+
+  for (let i = 0; i < 40; i++) {
+    const tryX = minX + Math.random() * Math.max(1, maxX - minX);
+    const tryY = minY + Math.random() * Math.max(1, maxY - minY);
+
+    const overlapsYes =
+      tryX < yesRect.right + safeGap &&
+      tryX + btnW > yesRect.left - safeGap &&
+      tryY < yesRect.bottom + safeGap &&
+      tryY + btnH > yesRect.top - safeGap;
+
+    if (!overlapsYes) {
+      x = tryX;
+      y = tryY;
+      placed = true;
+      break;
+    }
+  }
+
+  if (!placed) {
+    y = Math.max(minY, yesRect.bottom + safeGap);
+    x = maxX;
+  }
+
+  // Tiny vanish effect on hover/touch before teleporting.
+  noBtn.style.opacity = "0";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  requestAnimationFrame(() => {
+    noBtn.style.opacity = "1";
+  });
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  moveNoButton();
+});
+noBtn.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  moveNoButton();
+});
+
+window.addEventListener("resize", () => {
+  if (screen5.classList.contains("active")) moveNoButton();
+});
+
+function createConfetti(count = 120, big = false) {
+  for (let i = 0; i < count; i++) {
+    const conf = document.createElement("div");
+    conf.classList.add("confetti");
+    if (big && i % 3 === 0) conf.classList.add("big");
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.backgroundColor = ["#fff","#ff4d6d","#ffd1dc","#ff85a2"][Math.floor(Math.random()*4)];
+    conf.style.animationDuration = (Math.random() * (big ? 2.7 : 3) + 1.8) + "s";
+    document.body.appendChild(conf);
+
+    setTimeout(() => conf.remove(), 5000);
+  }
+}
+
+function createEmojiConfetti(count = 24, big = false) {
+  const emojis = ["💖", "💕", "💘", "💝", "✨", "🌸"];
+  for (let i = 0; i < count; i++) {
+    const particle = document.createElement("div");
+    particle.classList.add("emoji-confetti");
+    if (big && i % 2 === 0) particle.classList.add("big");
+    particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 5200);
+  }
+}
+
+function spawnHeart(big = false) {
+  const heart = document.createElement("div");
+  heart.classList.add("heart-rain");
+  if (big) heart.classList.add("big");
+  heart.innerText = ["💖", "💕", "💗", "💘", "💝", "💞"][Math.floor(Math.random() * 6)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 4 + (big ? 3 : 4)) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+}
+
+function startDefaultHeartRain() {
+  setInterval(() => {
+    spawnHeart(false);
+  }, 260);
+
+  setInterval(() => {
+    createConfetti(8, false);
+  }, 900);
+
+  setInterval(() => {
+    createEmojiConfetti(4, false);
+  }, 1400);
+}
+
+function createBigHeartBurst() {
+  for (let i = 0; i < 70; i++) {
+    setTimeout(() => spawnHeart(true), i * 38);
+  }
+}
+
+function yesClick() {
+  document.getElementById("bgMusic").play();
+  createConfetti(300, true);
+  createEmojiConfetti(120, true);
+  createBigHeartBurst();
+  next(6);
+}
+
+startDefaultHeartRain();
+</script>
+
 </body>
 </html>
